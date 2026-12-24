@@ -8,3 +8,4 @@ pin.txt
 cloudflared.exe
 __pycache__/
 .DS_Store
+companion_port.txt

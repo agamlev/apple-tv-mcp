@@ -9,11 +9,10 @@ clients and for registries that inspect the tool list.
 import asyncio, os, re, sys
 from typing import Literal
 
-import pyatv
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 
-from atv_common import build_config, DIR
+from atv_common import connect, DIR
 
 PORT = 8765
 
@@ -47,9 +46,8 @@ _lock = asyncio.Lock()
 
 async def _with_atv(fn):
     async with _lock:
-        loop = asyncio.get_running_loop()
         try:
-            atv = await asyncio.wait_for(pyatv.connect(build_config(), loop), timeout=15)
+            atv = await connect()
         except Exception as e:  # unreachable, asleep too deep, pairing lost
             return f"Could not reach the Apple TV: {type(e).__name__}: {e}"
         try:

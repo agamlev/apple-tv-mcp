@@ -4,7 +4,7 @@ A small MCP server that lets Claude control an Apple TV: turn it on and off, ope
 
 <p align="center"><img src="demo.gif" alt="A chat with Claude that turns on the TV, plays a playlist, lowers the volume and skips a song" width="360"></p>
 
-It is about 270 lines of Python on top of [pyatv](https://pyatv.dev). Built in one evening in Claude Code, with Claude Fable 5.2 doing the building.
+It is about 500 lines of Python on top of [pyatv](https://pyatv.dev). Built in one evening in Claude Code, with Claude Fable 5.2 doing the building.
 
 [![CI](https://github.com/agamlev/apple-tv-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/agamlev/apple-tv-mcp/actions/workflows/ci.yml)
 [![agamlev/apple-tv-mcp MCP server](https://glama.ai/mcp/servers/agamlev/apple-tv-mcp/badges/score.svg)](https://glama.ai/mcp/servers/agamlev/apple-tv-mcp)
@@ -55,6 +55,7 @@ The server does not have to sit in the same house as the Apple TV. Mine runs on 
 ## Things that were not obvious
 
 - **mDNS does not cross Tailscale**, so pyatv cannot discover the Apple TV. The address, ports and service properties are written by hand in `device.json`.
+- **The Companion port can change.** Mine moved from 49153 to 50760 and every tool started failing with a refused connection. When that happens the server now scans 49152-65535, checks each open port against the stored pairing keys, saves the right one in `companion_port.txt` and reconnects. It took about 13 seconds over Tailscale. That file overrides the port in `device.json`; delete it if you edit the port by hand.
 - **YouTube only honours `youtube://www.youtube.com/watch?v=<id>`.** `youtube://watch?v=<id>` just brings the app forward, and an `https://` link is rejected outright.
 - **Typing in tvOS search only works when the cursor is inside the on-screen keyboard.** The screen sometimes opens with the cursor elsewhere, so `tv_search` nudges it right until a text field reports as focused.
 - **Closing an app remotely** is a double press on Home followed by a touch swipe up. Pressing Up does nothing. (`atv_cmd.py home2`, then `atv_cmd.py swipeup`.)
@@ -113,7 +114,7 @@ project's folder.
 | File | Role |
 |---|---|
 | `atv_mcp_server.py` | The MCP server (streamable HTTP, stateless) |
-| `atv_common.py` | Builds the pyatv configuration from `device.json`, stores pairing credentials |
+| `atv_common.py` | Builds the pyatv configuration from `device.json`, stores pairing credentials, finds the Companion port again if it changes |
 | `atv_pair.py` | Pairing: `python -u atv_pair.py Companion` or `AirPlay`, waits for `pin.txt` |
 | `atv_cmd.py` | Direct commands for testing: `power`, `on`, `off`, `apps`, `launch`, `button`, `text`, `textget`, `playing`, `home2`, `swipeup` |
 | `test_mcp.py` | Calls the server over HTTP: `python test_mcp.py [base-url] [tool] [json-args]` |

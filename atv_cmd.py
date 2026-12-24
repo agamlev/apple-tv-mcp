@@ -1,12 +1,11 @@
-import asyncio, sys, pyatv
-from atv_common import build_config
+import asyncio, sys
+from atv_common import connect
 
 async def main():
     cmd = sys.argv[1]; args = sys.argv[2:]
     airplay = "--noairplay" not in args
     args = [a for a in args if a != "--noairplay"]
-    loop = asyncio.get_running_loop()
-    atv = await pyatv.connect(build_config(airplay=airplay), loop)
+    atv = await connect(airplay=airplay)
     try:
         if cmd == "apps":
             for a in sorted(await atv.apps.app_list(), key=lambda a: a.name or ""):
