@@ -113,3 +113,7 @@ project's folder.
 ## A note on security
 
 The only thing protecting the server is the random string in the URL path. Anyone who has the full URL can control your TV. Keep `secret.txt`, `creds.json` and `device.json` out of version control (the `.gitignore` already does), and change the secret if the URL leaks.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
