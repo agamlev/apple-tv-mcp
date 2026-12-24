@@ -18,6 +18,8 @@ always-on machine, atv_mcp_server.py on 127.0.0.1:8765
 Apple TV
 ```
 
+The server is added to Claude once, as a custom connector on the account (Settings, Connectors, add custom connector, paste the URL). From then on it is available everywhere that account is signed in: the phone app, the web, the desktop app and Claude Code. That is why it needs a public HTTPS address and not just a local MCP config.
+
 The server does not have to sit in the same house as the Apple TV. Mine runs on my brother's always-on Windows box and reaches the Apple TV over Tailscale (there is a Tailscale app for tvOS). If your server is on the same network as the Apple TV you can skip Tailscale.
 
 ## Tools
