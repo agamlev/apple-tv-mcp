@@ -6,6 +6,10 @@ A small MCP server that lets Claude control an Apple TV: turn it on and off, ope
 
 It is about 270 lines of Python on top of [pyatv](https://pyatv.dev). Built in one evening in Claude Code, with Claude Fable 5.2 doing the building.
 
+[![agamlev/apple-tv-mcp MCP server](https://glama.ai/mcp/servers/agamlev/apple-tv-mcp/badges/score.svg)](https://glama.ai/mcp/servers/agamlev/apple-tv-mcp)
+
+The server is also listed on [Glama](https://glama.ai/mcp/servers/agamlev/apple-tv-mcp), where you can browse its tools and quality score.
+
 ## How it is wired
 
 ```
