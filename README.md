@@ -2,6 +2,8 @@
 
 A small MCP server that lets Claude control an Apple TV: turn it on and off, open apps, play a YouTube video, type into search, and report what is playing. I use it from my phone: "turn on the TV and put on some music".
 
+<p align="center"><img src="demo.gif" alt="A chat with Claude that turns on the TV, plays a playlist, lowers the volume and skips a song" width="360"></p>
+
 It is about 270 lines of Python on top of [pyatv](https://pyatv.dev). Built in one evening in Claude Code, with Claude Fable 5.2 doing the building.
 
 ## How it is wired
