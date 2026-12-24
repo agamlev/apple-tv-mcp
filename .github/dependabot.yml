@@ -4,3 +4,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # pyatv 0.18.0 breaks with newer srptools; see the README.
+      - dependency-name: "srptools"
