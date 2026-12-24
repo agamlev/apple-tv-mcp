@@ -10,6 +10,8 @@ It is about 270 lines of Python on top of [pyatv](https://pyatv.dev). Built in o
 
 The server is also listed on [Glama](https://glama.ai/mcp/servers/agamlev/apple-tv-mcp), where you can browse its tools and quality score.
 
+To look at the tools without an Apple TV, run `python atv_mcp_server.py --stdio`: it starts over stdin/stdout and needs no `device.json` or secret until a tool is actually called.
+
 ## How it is wired
 
 ```

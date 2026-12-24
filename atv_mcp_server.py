@@ -2,6 +2,9 @@
 
 Runs on the always-on home server. The secret URL path is read from secret.txt
 next to this file. Start: py atv_mcp_server.py
+
+With --stdio it speaks MCP over stdin/stdout instead (no secret needed), for local
+clients and for registries that inspect the tool list.
 """
 import asyncio, os, re, sys
 from typing import Literal
@@ -13,7 +16,6 @@ from mcp.server.transport_security import TransportSecuritySettings
 from atv_common import build_config, DIR
 
 PORT = 8765
-SECRET = open(os.path.join(DIR, "secret.txt")).read().strip()
 
 BUTTONS = ["up", "down", "left", "right", "select", "menu", "home", "home_hold", "top_menu",
            "play", "pause", "play_pause", "stop", "next", "previous",
@@ -267,6 +269,10 @@ async def tv_now_playing() -> str:
 
 
 if __name__ == "__main__":
+    if "--stdio" in sys.argv:
+        mcp.run("stdio")
+        sys.exit(0)
+    SECRET = open(os.path.join(DIR, "secret.txt")).read().strip()
     mcp.run("streamable-http", host="127.0.0.1", port=PORT,
             streamable_http_path=f"/{SECRET}/mcp", stateless_http=True, json_response=True,
             transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
