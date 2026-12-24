@@ -1,3 +1,3 @@
 pyatv==0.18.0
-srptools==1.0.1
+srptools==2.0.0
 mcp>=2.4,<3
