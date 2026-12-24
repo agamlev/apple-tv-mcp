@@ -1,0 +1,10 @@
+creds.json
+secret.txt
+device.json
+tunnel-config.yml
+pin.txt
+*.log
+*.bak
+cloudflared.exe
+__pycache__/
+.DS_Store
